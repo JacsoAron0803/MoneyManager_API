@@ -1,0 +1,49 @@
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+
+### register
+POST {{server}}/api/auth/register
+Content-Type: application/json
+
+{
+    "username": "teszt",
+    "email": "teszt@teszt.com",
+    "password": "Ab123456",
+    "confirm": "Ab123456"
+}
+
+###register -missing fields
+POST {{server}}/api/auth/register
+Content-Type: application/json
+
+{
+    "username": "teszt",
+    "email": ""
+}
+### login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "Ab123456"
+}
+
+###login - missing fields
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": ""
+}
+
+####login - wrong password
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "asd"
+}

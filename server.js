@@ -4,11 +4,11 @@ require('dotenv').config();
 
 const app = express();
 
-// Middleware-ek
+// middlewareek
 app.use(cors());
 app.use(express.json());
 
-// Route-ok
+// routeok
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/wallets', require('./routes/walletRoutes'));
 app.use('/api/categories', require('./routes/categoryRoutes'));
