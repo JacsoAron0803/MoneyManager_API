@@ -47,3 +47,135 @@ Content-Type: application/json
     "email": "teszt@teszt.com",
     "password": "asd"
 }
+
+### Password update
+PATCH {{server}}/api/auth/password/1
+Content-Type: application/json
+
+{
+    "oldPass": "Cd789012",
+    "newPass": "Ab123456",
+    "confirm": "Ab123456"
+}
+
+### Password update - missing fields
+PATCH {{server}}/api/auth/password/1
+Content-Type: application/json
+
+{
+    "oldPass": "Ab123456",
+    "newPass": "Cd789012",
+    "confirm": ""
+}
+
+### Password update - wrong old password
+PATCH {{server}}/api/auth/password/1
+Content-Type: application/json
+
+{
+    "oldPass": "Ab12345",
+    "newPass": "Cd789012",
+    "confirm": "Cd789012"
+}
+
+### Password update - wrong confirm password
+PATCH {{server}}/api/auth/password/1
+Content-Type: application/json
+
+{
+    "oldPass": "Ab123456",
+    "newPass": "Cd789012",
+    "confirm": "Cd78901"
+}
+
+### Password update - wrong user id
+PATCH {{server}}/api/auth/password/2
+Content-Type: application/json
+
+{
+    "oldPass": "Ab123456",
+    "newPass": "Cd789012",
+    "confirm": "Cd789012"
+}
+
+### Password update - wrong password format
+PATCH {{server}}/api/auth/password/1
+Content-Type: application/json
+
+{
+    "oldPass": "Ab123456",
+    "newPass": "cd789012",
+    "confirm": "cd789012"
+} 
+
+### Email update
+PATCH {{server}}/api/auth/email/1
+Content-Type: application/json
+
+{
+    "oldEmail": "ujemail@teszt.com",
+    "newEmail": "ujjabb@teszt.hu"
+}
+
+### Email update - missing fields
+PATCH {{server}}/api/auth/email/1
+Content-Type: application/json
+
+{
+    "oldEmail": "ujjabb@teszt.hu",
+    "newEmail": ""
+}
+
+### Email update - wrong old email
+PATCH {{server}}/api/auth/email/1
+Content-Type: application/json
+
+{
+    "oldEmail": "wrongold@teszt.com",
+    "newEmail": "ujjabb@teszt.hu"
+}
+
+### Email update - wrong user id
+PATCH {{server}}/api/auth/email/2
+Content-Type: application/json
+
+{
+    "oldEmail": "ujjabb@teszt.hu",
+    "newEmail": "wronguser@teszt.com"
+}
+
+### Username update
+PATCH {{server}}/api/auth/username/1
+Content-Type: application/json
+
+{
+    "oldUsername": "teszt",
+    "newUsername": "teszt2"
+}
+
+### Username update - missing fields
+PATCH {{server}}/api/auth/username/1
+Content-Type: application/json
+
+{
+    "oldUsername": "teszt",
+    "newUsername": ""
+}
+
+### Username update - wrong old username
+PATCH {{server}}/api/auth/username/1
+Content-Type: application/json
+
+{
+    "oldUsername": "wrongold",
+    "newUsername": "teszt2"
+}
+
+### Username update - wrong user id
+PATCH {{server}}/api/auth/username/2
+Content-Type: application/json
+
+{
+    "oldUsername": "teszt2",
+    "newUsername": "teszt"
+}
