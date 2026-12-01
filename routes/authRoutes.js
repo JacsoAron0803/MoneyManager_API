@@ -57,7 +57,7 @@ router.post('/login', (req, res) => {
         }
 
         const token = generateToken({
-            ID: results[0].ID,
+            ID: results[0].id,
             name: results[0].name,
             email: results[0].email,
             role: results[0].role

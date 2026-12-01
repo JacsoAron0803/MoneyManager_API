@@ -1,0 +1,50 @@
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+@token = {{login.response.body.token}}
+
+### Login
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "Ab123456"
+}
+
+### sajat penztarca lekerdezese
+GET {{server}}/api/wallets
+Authorization: Bearer {{token}}
+
+### uj penztarca letrehozasa
+POST {{server}}/api/wallets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "TESZT",
+    "description": "proba kerlek sikerulj",
+    "currency": "HUF",
+    "opening_balance": 10000
+}
+
+### id alapján penztarca lekerdezese
+GET {{server}}/api/wallets/1
+Authorization: Bearer {{token}}
+
+### id alapjan modositas
+PUT {{server}}/api/wallets/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "modositott_teszt",
+    "description": "mod_teszt",
+    "currency": "HUF",
+    "opening_balance": 15000
+}
+
+### torles id alapjan
+DELETE {{server}}/api/wallets/1
+Authorization: Bearer {{token}}
