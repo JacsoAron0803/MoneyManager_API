@@ -1,0 +1,58 @@
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+
+@token = {{login.response.body.token}}
+
+
+### login
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "Ab123456"
+}
+
+
+### Category
+GET {{server}}/api/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+
+
+### Category by ID
+GET {{server}}/api/categories/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### New Category
+POST {{server}}/api/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Új Kategória",
+    "type": "expense",
+    "color": "#000000",
+    "icon": "fa fa-shopping-cart"
+}
+
+### Update Category
+PATCH {{server}}/api/categories/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Modositott kat",
+    "type": "income",
+    "color": "#000000",
+    "icon": "fa fa-money"
+}
+
+### Delete Category
+DELETE {{server}}/api/categories/6
+Authorization: Bearer {{token}}
+Content-Type: application/json

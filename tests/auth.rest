@@ -21,6 +21,7 @@ Content-Type: application/json
     "username": "teszt",
     "email": ""
 }
+
 ### login
 POST {{server}}/api/auth/login
 Content-Type: application/json
@@ -73,7 +74,7 @@ PATCH {{server}}/api/auth/password/1
 Content-Type: application/json
 
 {
-    "oldPass": "Ab12345",
+    "oldPass": "Ab123456",
     "newPass": "Cd789012",
     "confirm": "Cd789012"
 }
@@ -113,8 +114,8 @@ PATCH {{server}}/api/auth/email/1
 Content-Type: application/json
 
 {
-    "oldEmail": "ujemail@teszt.com",
-    "newEmail": "ujjabb@teszt.hu"
+    "oldEmail": "ujjabb@teszt.hu",
+    "newEmail": "teszt@teszt.com"
 }
 
 ### Email update - missing fields
