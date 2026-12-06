@@ -1,0 +1,69 @@
+
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+@token = {{login.response.body.token}}
+
+### Login
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "Ab123456"
+}
+
+### sajat tranzakciok lekerdezese
+GET {{server}}/api/transactions
+Authorization: Bearer {{token}}
+
+### uj bevetel letrehozasa
+POST {{server}}/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 1,
+    "category_id": 1,
+    "type": "income",
+    "amount": 50000,
+    "transaction_date": "2026-12-03",
+    "description": "Fizetes"
+}
+
+### uj kiadas letrehozasa
+POST {{server}}/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 1,
+    "category_id": 2,
+    "type": "expense",
+    "amount": 5000,
+    "transaction_date": "2026-12-03",
+    "note": "Bevasarlas"
+}
+
+### id alapjan tranzakcio lekerdezese
+GET {{server}}/api/transactions/1
+Authorization: Bearer {{token}}
+
+### id alapjan tranzakcio modositasa
+PUT {{server}}/api/transactions/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 1,
+    "category_id": 2,
+    "type": "expense",
+    "amount": 7500,
+    "transaction_date": "2026-12-03",
+    "description": "Modositott bevasarlas"
+}
+
+### tranzakcio torlese id alapjan
+DELETE {{server}}/api/transactions/1
+Authorization: Bearer {{token}}

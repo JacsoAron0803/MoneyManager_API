@@ -48,3 +48,7 @@ Content-Type: application/json
 ### torles id alapjan
 DELETE {{server}}/api/wallets/1
 Authorization: Bearer {{token}}
+
+### Wallet balance lekérdezése
+GET {{server}}/api/wallets/1/balance
+Authorization: Bearer {{token}}

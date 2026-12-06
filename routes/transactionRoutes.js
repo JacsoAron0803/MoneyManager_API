@@ -4,9 +4,9 @@ const db = require('../config/db');
 const { tokenCheck } = require('../config/jwt');
 
 router.post('/', tokenCheck, (req, res) => {
-    const { type, amount, transaction_date, description } = req.body
+    const { type, amount, transaction_date, note } = req.body
 
-    if (!type || !amount || !transaction_date || !description) {
+    if (!type || !amount || !transaction_date || !note) {
         return res.status(400).json({error: "Missing required fields!"})
     }
 
@@ -38,7 +38,7 @@ router.post('/', tokenCheck, (req, res) => {
                 return res.status(400).json({error: "Category type does not match transaction type!"})
             }
 
-            db.query('INSERT INTO transactions(wallet_id, category_id, user_id, type, amount, transaction_date, description, created_at) VALUES (?, ?, ? , ?, ?, ?, ?, CURRENT_TIMESTAMP)', [req.body.wallet_id, req.body.category_id, req.user.ID, type, amount, transaction_date, description], (err, results) => {
+            db.query('INSERT INTO transactions(wallet_id, category_id, user_id, type, amount, transaction_date, note, created_at) VALUES (?, ?, ? , ?, ?, ?, ?, CURRENT_TIMESTAMP)', [req.body.wallet_id, req.body.category_id, req.user.ID, type, amount, transaction_date, note], (err, results) => {
                 if (err) {
                     return res.status(500).json({error: "Database query error" + err.message})
                 }
@@ -82,9 +82,9 @@ router.get('/:id', tokenCheck, (req, res) => {
 
 router.put('/:id', tokenCheck, (req, res) => {
     const tID = req.params.id;
-    const {type, amount, transaction_date, description } = req.body
+    const {type, amount, transaction_date, note } = req.body
 
-    if (!type || !amount || !transaction_date || !description) {
+    if (!type || !amount || !transaction_date || !note) {
         return res.status(400).json({error: "Missing required fields!"})
     }
 
@@ -116,7 +116,7 @@ router.put('/:id', tokenCheck, (req, res) => {
                 return res.status(400).json({error: "Category type does not match transaction type!"})
             }
 
-            db.query('UPDATE transactions SET wallet_id = ?, category_id = ?, type = ?, amount = ?, transaction_date = ?, description = ? WHERE id = ? AND user_id = ?', [req.body.wallet_id, req.body.category_id, type, amount, transaction_date, description, tID, req.user.ID], (err, results) => {
+            db.query('UPDATE transactions SET wallet_id = ?, category_id = ?, type = ?, amount = ?, transaction_date = ?, note = ? WHERE id = ? AND user_id = ?', [req.body.wallet_id, req.body.category_id, type, amount, transaction_date, note, tID, req.user.ID], (err, results) => {
                 if (err) {
                     return res.status(500).json({error: "Database query error" + err.message})
                 }

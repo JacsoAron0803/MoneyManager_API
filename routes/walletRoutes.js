@@ -101,7 +101,40 @@ router.delete('/:id', tokenCheck, (req, res) => {
 })
 //egyenleg lekerdezes
 
-router.get('/:id/balance', tokenCheck, (req, res) => {})
+router.get('/:id/balance', tokenCheck, (req, res) => {
+    const walletID = req.params.id;
+
+    db.query('SELECT * from wallets WHERE id = ? AND user_id = ?', [walletID, req.user.ID], (err, results) => {
+        if (err) {
+            return res.status(500).json({error: "Database query error" + err.message})
+        }
+        if (results.length === 0) {
+            return res.status(404).json({error: "Wallet not found!"})
+        }
+
+        const openingBalance = Number(results[0].opening_balance)
+
+
+        db.query('SELECT SUM(amount) AS total_expense FROM transactions WHERE wallet_id = ? AND user_id = ? AND type = "expense"', [walletID, req.user.ID], (err, results) => {
+            if (err) {
+                return res.status(500).json({error: "Database query error" + err.message})
+            }
+
+            const totalExpense = results[0].total_expense
+
+            db.query('SELECT SUM(amount) AS total_income FROM transactions WHERE wallet_id = ? AND user_id = ? AND type = "income"', [walletID, req.user.ID], (err, results) => {
+                if (err) {
+                    return res.status(500).json({error: "Database query error" + err.message})
+                }
+
+                const totalIncome = results[0].total_income
+                const balance = openingBalance + Number(totalIncome) - Number(totalExpense);
+
+                return res.status(200).json({balance: balance})
+            })
+        })
+    })
+})
 
 
 module.exports = router;
