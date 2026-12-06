@@ -35,7 +35,7 @@ router.post('/', tokenCheck, (req, res) => {
         if (err) {
             return res.status(500).json({ error: 'Database query error' });
         }
-        return res.status(201).json({ message: 'Category created successfully' });
+        return res.status(200).json({ message: 'Category created successfully' });
     });
 });
 

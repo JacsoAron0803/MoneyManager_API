@@ -1,0 +1,71 @@
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+
+@token = {{login.response.body.token}}
+
+### login
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "Ab123456"
+}
+
+
+### Recurring transactions
+GET {{server}}/api/recurring
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Recurring transaction creation
+POST {{server}}/api/recurring
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 1,
+    "category_id": 2,
+    "type": "bevétel",
+    "amount": 23456,
+    "note": "Havontai proba nap",
+    "frequency": "Havi",
+    "start_date": "2026-12-06",
+    "end_date": "2027-06-06",
+    "next_due_date": "2027-01-06",
+    "is_active": 1
+}
+
+### Recurring transaction update
+PATCH {{server}}/api/recurring/11
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 1,
+    "category_id": 2,
+    "type": "kiadas",
+    "amount": 100000,
+    "note": "Évi fizetes",
+    "frequency": "Évi",
+    "start_date": "2026-12-06",
+    "end_date": "2027-12-06",
+    "next_due_date": "2027-12-06",
+    "is_active": 1
+}
+
+### Recurring transaction delete
+DELETE {{server}}/api/recurring/12
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Recurring transaction status update
+PATCH {{server}}/api/recurring/11/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "is_active": 1
+}
