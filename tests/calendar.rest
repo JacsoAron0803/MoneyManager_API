@@ -1,0 +1,28 @@
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+
+@token = {{login.response.body.token}}
+
+
+### login
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "Ab123456"
+}
+
+
+
+### Calendar
+GET {{server}}/api/calendar?start=2026-12-01&end=2026-12-31
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Calendar missing fiels
+GET {{server}}/api/calendar?start=2026-12-01
+Authorization: Bearer {{token}}
+Content-Type: application/json

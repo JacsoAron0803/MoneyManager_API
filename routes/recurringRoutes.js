@@ -5,7 +5,7 @@ const { tokenCheck } = require('../config/jwt');
 
 router.get('/', tokenCheck, (req, res) => {
     const userID = req.user.ID;
-    db.query(`SELECT recurring_transactions. * FROM recurring_transactions INNER JOIN wallets ON recurring_transactions.wallet_id = wallets.id WHERE wallets.user_id = ?`, [userID], (err, results) => {
+    db.query(`SELECT * FROM recurring_transactions INNER JOIN wallets ON recurring_transactions.wallet_id = wallets.id WHERE wallets.user_id = ?`, [userID], (err, results) => {
         if (err) {
             console.error('Recurring query error:', err);
             return res.status(500).json({ error: 'Database query error' });
