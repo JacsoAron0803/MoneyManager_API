@@ -1,0 +1,38 @@
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+@token = {{login.response.body.token}}
+
+### login
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "Ab123456"
+}
+
+### ossz bevetel es kiadas
+GET {{server}}/api/statistics/summary
+Authorization: Bearer {{token}}
+
+### havi bevetel es kiadas
+GET {{server}}/api/statistics/monthly
+Authorization: Bearer {{token}}
+
+### bvetel es kiadas kategoriankent
+GET {{server}}/api/statistics/categories
+Authorization: Bearer {{token}}
+
+### Bevetel es kiadas penztarcankent
+GET {{server}}/api/statistics/wallets
+Authorization: Bearer {{token}}
+
+### legnagyobb kiadasok
+GET {{server}}/api/statistics/top-expenses
+Authorization: Bearer {{token}}
+
+### penztarcak egyenlegenek idobeli valtozasa
+GET {{server}}/api/statistics/balance-history
+Authorization: Bearer {{token}}

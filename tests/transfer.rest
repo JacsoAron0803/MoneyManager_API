@@ -1,0 +1,45 @@
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+@token = {{login.response.body.token}}
+
+### login
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@teszt.com",
+    "password": "Ab123456"
+}
+
+### atvezetesek listazasa
+GET {{server}}/api/transfers
+Authorization: Bearer {{token}}
+
+### uj atvezetes 
+POST {{server}}/api/transfers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "sourceWalletId": 1,
+    "destinationWalletId": 2,
+    "sentAmount": 5000,
+    "receivedAmount": 5000,
+    "transferDate": "2026-12-08",
+    "note": "Teszt atvezetes"
+}
+
+### Forras penztarca egyenlege
+GET {{server}}/api/wallets/1/balance
+Authorization: Bearer {{token}}
+
+### Cel penztarca egyenlege
+GET {{server}}/api/wallets/2/balance
+Authorization: Bearer {{token}}
+
+
+### Atvezetes torlese
+DELETE {{server}}/api/transfers/1
+Authorization: Bearer {{token}}

@@ -128,9 +128,26 @@ router.get('/:id/balance', tokenCheck, (req, res) => {
                 }
 
                 const totalIncome = results[0].total_income
-                const balance = openingBalance + Number(totalIncome) - Number(totalExpense);
+                
+                db.query('SELECT SUM(received_amount) AS total_received FROM transfers WHERE destination_wallet_id = ?', [walletID], (err, results) => {
+                    if (err) {
+                        return res.status(500).json({error: "Database query error" + err.message})
+                    }
 
-                return res.status(200).json({balance: balance})
+                    const totalReceived = results[0].total_received
+
+                    db.query('SELECT SUM(sent_amount) AS total_sent FROM transfers WHERE source_wallet_id = ?', [walletID], (err, results) => {
+                        if (err) {
+                            return res.status(500).json({error: "Database query error" + err.message})
+                        }
+
+                        const totalSent = results[0].total_sent
+                        const balance = openingBalance + totalIncome - totalExpense + totalReceived - totalSent
+
+                        return res.status(200).json({balance: balance})
+                    })
+                })
+                
             })
         })
     })
