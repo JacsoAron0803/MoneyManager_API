@@ -60,7 +60,7 @@ router.get('/summary', tokenCheck, (req, res) => {
 
 //havi bevetel, kiadas
 
-router.get('/monthly', (req, res) => {
+router.get('/monthly', tokenCheck, (req, res) => {
     db.query('SELECT SUM(amount) AS total_income FROM transactions WHERE type = "income" AND MONTH(transaction_date) = MONTH(CURRENT_DATE()) AND YEAR(transaction_date) = YEAR(CURRENT_DATE())', (err, results) => {
         if (err) {
             return res.status(500).json({error: "Database query error" + err.message})
