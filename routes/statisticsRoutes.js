@@ -6,7 +6,7 @@ const { tokenCheck } = require('../config/jwt');
 //ossz bevetel, napi atlag kiadas, havi atlag kiadas
 
 router.get('/summary', tokenCheck, (req, res) => {
-    db.query('SELECT SUM(amount) AS total_income FROM transactions WHERE type = "income"', (err, results) => {
+    db.query('SELECT SUM(amount) AS total_income FROM transactions WHERE user_id = ? AND type = "income"', [req.user.ID], (err, results) => {
         if (err) {
             return res.status(500).json({error: "Database query error" + err.message})
         }
@@ -17,7 +17,7 @@ router.get('/summary', tokenCheck, (req, res) => {
 
         const totalIncome = results[0].total_income;
 
-        db.query('SELECT SUM(amount) AS total_expense FROM transactions WHERE type = "expense"', (err, results) => {
+        db.query('SELECT SUM(amount) AS total_expense FROM transactions WHERE user_id = ? AND type = "expense"', [req.user.ID], (err, results) => {
             if (err) {
                 return res.status(500).json({error: "Database query error" + err.message})
             }
@@ -61,7 +61,7 @@ router.get('/summary', tokenCheck, (req, res) => {
 //havi bevetel, kiadas
 
 router.get('/monthly', tokenCheck, (req, res) => {
-    db.query('SELECT SUM(amount) AS total_income FROM transactions WHERE type = "income" AND MONTH(transaction_date) = MONTH(CURRENT_DATE()) AND YEAR(transaction_date) = YEAR(CURRENT_DATE())', (err, results) => {
+    db.query('SELECT SUM(amount) AS total_income FROM transactions WHERE user_id = ? AND type = "income" AND MONTH(transaction_date) = MONTH(CURRENT_DATE()) AND YEAR(transaction_date) = YEAR(CURRENT_DATE())', [req.user.ID], (err, results) => {
         if (err) {
             return res.status(500).json({error: "Database query error" + err.message})
         }
@@ -72,7 +72,7 @@ router.get('/monthly', tokenCheck, (req, res) => {
 
         const totalIncome = results[0].total_income;
 
-        db.query('SELECT SUM(amount) AS total_expense FROM transactions WHERE type = "expense" AND MONTH(transaction_date) = MONTH(CURRENT_DATE()) AND YEAR(transaction_date) = YEAR(CURRENT_DATE())', (err, results) => {
+        db.query('SELECT SUM(amount) AS total_expense FROM transactions WHERE user_id = ? AND type = "expense" AND MONTH(transaction_date) = MONTH(CURRENT_DATE()) AND YEAR(transaction_date) = YEAR(CURRENT_DATE())', [req.user.ID], (err, results) => {
             if (err) {
                 return res.status(500).json({error: "Database query error" + err.message})
             }
