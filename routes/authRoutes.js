@@ -4,6 +4,7 @@ const db = require('../config/db');
 const { generateToken } = require('../config/jwt');
 const passwdRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/; // 8hosszu 1 nagybetu 1 kicsi 1 szam
 const emailRegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const { tokenCheck } = require('../config/jwt');
 
 router.post('/register', (req, res) => {
     const {username, email, password, confirm} = req.body;
@@ -67,7 +68,7 @@ router.post('/login', (req, res) => {
     });
 });
 
-router.patch('/password/:id', (req, res) => {
+router.patch('/password/:id', tokenCheck, (req, res) => {
     const {id} = req.params;
     const {oldPass, newPass, confirm} = req.body;
 
@@ -102,68 +103,53 @@ router.patch('/password/:id', (req, res) => {
 });
 
 
-router.patch('/email/:id', (req, res) => {
-    const { id } = req.params;
-    const { oldEmail, newEmail } = req.body;
+router.patch('/profile/:id', tokenCheck,  (req, res) => {
+    const {name, email} = req.body;
+    const id = req.params.id;
 
-    if (!oldEmail || !newEmail) {
-        return res.status(400).json({error: "Missing required fields!"});
+    if (!name || !email || !id) {
+        return res.status(500).json({error: "Missing params"});
     }
-    db.query('SELECT * FROM users WHERE id = ? AND email = ?', [id, oldEmail], (err, results) => {
+    if (!emailRegExp.test(email)) {
+        return res.status(400).json({error: "Invalid email format!"});
+    }
+
+    db.query('SELECT * FROM users WHERE id=?', [id], (err, results) => {
         if (err) {
-            return res.status(500).json({error: "Database query error " + err.message});
+            return res.status(500).json({error: "Database query error"});
         }
-        if (results.length === 0) {
-            return res.status(404).json({error: "Wrong user ID or old email!"});
+
+        if (results.length == 0) {
+            return res.status(400).json({error: "No such user"});
         }
-        db.query('SELECT * FROM users WHERE email = ? AND id != ?', [newEmail, id], (err, results) => {
-            if (err) {
-                return res.status(500).json({error: "Database query error " + err.message});
+        db.query('SELECT * FROM users WHERE email=? AND id!=?', [email, id], (err1, results1) => {
+            if (err1) {
+                return res.status(500).json({error: "Database query error"})
             }
-            if (results.length > 0) {
-                return res.status(401).json({error: "This email is already registered!"});
+
+            if (results1.length > 0) {
+                return res.status(400).json({error: "This email is already in use!"});
             }
-            db.query('UPDATE users SET email = ? WHERE id = ?', [newEmail, id], (err, results) => {
-                if (err) {
-                    return res.status(500).json({error: "Database query error " + err.message});
+            db.query('UPDATE users SET name=?, email=? WHERE id=?', [name, email, id], (err1, results1) => {
+                if (err1) {
+                    return res.status(500).json({error: "Database query error"})
                 }
-                return res.status(200).json({message: "Email updated successfully!"});
-            });
+
+                if (results1.affectedRows == 0) {
+                    return res.status(200).json({error: "No rows affected!"})
+                }
+                const token = generateToken({
+                    ID: results[0].id,
+                    name: name,
+                    email: email,
+                    role: results[0].role
+                });
+
+                return res.status(200).json({message: 'Profile data successfully changed', token});
+            })
         });
     });
 });
 
-
-
-router.patch('/username/:id', (req, res) => {
-    const { id } = req.params;
-    const { oldUsername, newUsername } = req.body;
-
-    if (!oldUsername || !newUsername) {
-        return res.status(400).json({ error: "Missing required fields!" });
-    }
-    db.query('SELECT * FROM users WHERE id = ? AND name = ?', [id, oldUsername], (err, results) => {
-        if (err) {
-            return res.status(500).json({ error: "Database query error " + err.message });
-        }
-        if (results.length === 0) {
-            return res.status(400).json({ error: "The old username does not match!" });
-        }
-        db.query('SELECT * FROM users WHERE name = ? AND id != ?', [newUsername, id], (err, results) => {
-            if (err) {
-                return res.status(500).json({ error: "Database query error " + err.message });
-            }
-            if (results.length > 0) {
-                return res.status(401).json({ error: "This username is already registered!" });
-            }
-            db.query('UPDATE users SET name = ? WHERE id = ?', [newUsername, id], (err, results) => {
-                if (err) {
-                    return res.status(500).json({ error: "Database query error " + err.message });
-                }
-                return res.status(200).json({ message: "Username updated successfully!" });
-            });
-        });
-    });
-});
 
 module.exports = router;
