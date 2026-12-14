@@ -51,8 +51,53 @@ router.post('/', tokenCheck, (req, res) => {
 })
 
 router.get('/', tokenCheck, (req, res) => {
+    const { search, type, wallet_id, category_id, start_date, end_date, sort, order } = req.query
 
-    db.query('SELECT * FROM transactions WHERE user_id = ?', [req.user.ID], (err, results) => {
+    let sql = 'SELECT * FROM transactions WHERE user_id = ?'
+    let params = [req.user.ID]
+
+    if (search) {
+        sql += ' AND note LIKE ?'
+        params.push('%' + search + '%')
+    }
+
+    if (type) {
+        sql += ' AND type = ?'
+        params.push(type)
+    }
+
+    if (wallet_id) {
+        sql += ' AND wallet_id = ?'
+        params.push(wallet_id)
+    }
+
+    if (category_id) {
+        sql += ' AND category_id = ?'
+        params.push(category_id)
+    }
+
+    if (start_date) {
+        sql += ' AND transaction_date >= ?'
+        params.push(start_date)
+    }
+    if (end_date) {
+        sql += ' AND transaction_date <= ?'
+        params.push(end_date)
+    }
+
+    if (sort === 'amount') {
+        sql += ' ORDER BY amount'
+    } else {
+        sql += ' ORDER BY transaction_date'
+    }
+
+    if (order === 'asc') {
+        sql += ' ASC'
+    } else {
+        sql += ' DESC'
+    }
+
+    db.query(sql, params, (err, results) => {
         if (err) {
             return res.status(500).json({error: "Database query error" + err.message})
         }

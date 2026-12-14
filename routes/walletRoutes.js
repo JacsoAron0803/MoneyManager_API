@@ -8,7 +8,7 @@ router.post('/', tokenCheck, (req, res) => {
     req.table = 'wallets'
     const { name, description, currency, opening_balance} = req.body;
 
-    if (!name || !description || !currency || !opening_balance) {
+    if (!name || !description || !currency) {
         return res.status(400).json({error: "Missing required fields!"})
     }
     if (opening_balance < 0) {
@@ -62,7 +62,7 @@ router.put('/:id', tokenCheck, (req, res) => {
     const walletID = req.params.id;
     const {name, description, currency, opening_balance} = req.body;
 
-    if (!name || !description || !currency || !opening_balance) {
+    if (!name || !description || !currency) {
         return res.status(400).json({error: "Missing required fields!"})
     }
     if (opening_balance < 0) {
