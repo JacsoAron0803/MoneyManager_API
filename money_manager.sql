@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2026 at 05:37 PM
+-- Generation Time: Dec 15, 2026 at 09:53 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -35,6 +35,14 @@ CREATE TABLE `categories` (
   `color` varchar(20) DEFAULT NULL,
   `icon` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`id`, `user_id`, `name`, `type`, `color`, `icon`) VALUES
+(1, 1, 'Új Kategória', 'expense', '#000000', 'fa fa-shopping-cart'),
+(2, 1, 'Új Kategória', 'expense', '#000000', 'fa fa-shopping-cart');
 
 -- --------------------------------------------------------
 
@@ -71,8 +79,20 @@ CREATE TABLE `transactions` (
   `note` text DEFAULT NULL,
   `transaction_date` date NOT NULL,
   `created_at` datetime DEFAULT current_timestamp(),
-  `recurring_transaction_id` int(11) DEFAULT NULL
+  `recurring_transaction_id` int(11) DEFAULT NULL,
+  `user_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `transactions`
+--
+
+INSERT INTO `transactions` (`id`, `wallet_id`, `category_id`, `type`, `amount`, `note`, `transaction_date`, `created_at`, `recurring_transaction_id`, `user_id`) VALUES
+(1, 1, 2, 'expense', 5000.00, 'Bevasarlas', '2026-12-03', '2026-12-06 14:39:49', NULL, 1),
+(2, 3, 1, 'income', 123120.00, 'fizetes', '2026-12-10', '2026-12-10 15:49:40', NULL, 0),
+(3, 3, 1, 'income', 123120.00, 'fizetés volt', '2026-12-10', '2026-12-10 15:50:35', NULL, 3),
+(4, 3, 1, 'income', 43521.00, 'utalás', '2026-12-07', '2026-12-10 15:51:08', NULL, 3),
+(5, 3, 2, 'expense', 2000.00, 'mini pablo', '2026-12-09', '2026-12-10 15:51:45', NULL, 3);
 
 -- --------------------------------------------------------
 
@@ -89,6 +109,13 @@ CREATE TABLE `transfers` (
   `transfer_date` date NOT NULL,
   `note` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `transfers`
+--
+
+INSERT INTO `transfers` (`id`, `source_wallet_id`, `destination_wallet_id`, `sent_amount`, `received_amount`, `transfer_date`, `note`) VALUES
+(1, 1, 2, 5000.00, 5000.00, '2026-12-08', 'Teszt atvezetes');
 
 -- --------------------------------------------------------
 
@@ -110,7 +137,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`, `created_at`) VALUES
-(1, 'teszt', 'teszt@teszt.com', '5ea345ab330cf29f81d8de9bf5466f508fe351e1', 'user', '2026-11-25 17:17:14');
+(1, 'teszt', 'teszt@teszt.com', '5ea345ab330cf29f81d8de9bf5466f508fe351e1', 'user', '2026-11-25 17:17:14'),
+(2, 'Aron_teszt', 'ateszt@gmail.com', 'a023f5cb2537c21e3f951ee69535f14d500bc18d', 'user', '2026-12-08 14:59:24'),
+(3, 'Ubul', 'teszt@gmail.com', '14321aecfa2586dc78ae615d76f8bcc8ecd039a5', 'user', '2026-12-09 11:08:45');
 
 -- --------------------------------------------------------
 
@@ -127,6 +156,17 @@ CREATE TABLE `wallets` (
   `opening_balance` decimal(12,2) NOT NULL DEFAULT 0.00,
   `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `wallets`
+--
+
+INSERT INTO `wallets` (`id`, `user_id`, `name`, `description`, `currency`, `opening_balance`, `created_at`) VALUES
+(1, 1, 'modositott_teszt', 'mod_teszt', 'HUF', 15000.00, '2026-12-01 18:18:32'),
+(2, 1, 'TESZT', 'proba kerlek sikerulj', 'HUF', 10000.00, '2026-12-08 12:57:54'),
+(3, 3, 'TESZT', 'dashboard teszt', 'HUF', 2143504.00, '2026-12-09 12:55:35'),
+(4, 3, 'walllet proba', 'probalkozas', 'HUF', 12121231.00, '2026-12-10 15:11:06'),
+(5, 3, 'teszt', 'probaaa', 'HUF', 123213.00, '2026-12-14 12:53:58');
 
 --
 -- Indexes for dumped tables
@@ -186,7 +226,7 @@ ALTER TABLE `wallets`
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `recurring_transactions`
@@ -198,25 +238,25 @@ ALTER TABLE `recurring_transactions`
 -- AUTO_INCREMENT for table `transactions`
 --
 ALTER TABLE `transactions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `transfers`
 --
 ALTER TABLE `transfers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `wallets`
 --
 ALTER TABLE `wallets`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables
